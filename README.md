@@ -23,7 +23,24 @@ Puedes copiarlo directamente:
 cp envs/example.env envs/local.env
 ```
 
-Asegúrate de actualizar las variables relacionadas con la base de datos y otros servicios según tu entorno local.
+Edita el archivo local.env para ajustar tus credenciales y configuración.
+
+⚠️ Importante:
+
+Si tu base de datos no requiere contraseña, comenta o elimina las líneas correspondientes al campo MYSQL_PASSWORD en el archivo .env.
+
+Asegúrate de que la base de datos MySQL esté levantada y corriendo antes de ejecutar el comando npm run start.
+De lo contrario, el proyecto no podrá establecer la conexión.
+
+Ejemplo de local.env:
+
+```bash
+MYSQL_HOST=localhost
+MYSQL_USER=root
+# MYSQL_PASSWORD=tu_contraseña   ← comentar si no se usa contraseña
+MYSQL_DATABASE=todo_app_db
+PORT=3000
+```
 
 ---
 
@@ -60,3 +77,50 @@ Una vez iniciado, el servidor se ejecutará en el puerto especificada en tu `loc
 - Node.js **v24.8.0**
 - npm **v10 o superior**
 - Base de datos mysql configurada y accesible (según el archivo `.env`)
+
+---
+
+### 7. Creación de la base de datos MySQL
+
+Si aún no tienes creada la base de datos, sigue estos pasos:
+
+Abre una terminal y accede a MySQL:
+```bash
+mysql -u root -p
+```
+
+(Si no tienes contraseña, simplemente presiona Enter al pedirla.)
+
+Una vez dentro del cliente de MySQL, ejecuta:
+```bash
+CREATE DATABASE todo_app_db;
+```
+
+(Opcional) Verifica que se haya creado correctamente:
+```bash
+SHOW DATABASES;
+```
+
+Si deseas usar un usuario distinto de root, créalo con permisos sobre esa base:
+```bash
+CREATE USER 'user'@'localhost' IDENTIFIED BY 'password';
+GRANT ALL PRIVILEGES ON todo_app_db.* TO 'user'@'localhost';
+FLUSH PRIVILEGES;
+```
+
+Después de crear la base, actualiza el archivo local.env con el usuario y contraseña que configuraste.
+
+
+---
+
+### Notas adicionales
+
+Si se modifica el puerto o las credenciales de la base de datos, actualiza el archivo local.env.
+
+En caso de error de conexión a la base de datos, verifica que:
+
+El servicio MySQL esté activo.
+
+El usuario y la base de datos existan.
+
+El valor de MYSQL_PASSWORD esté correcto o comentado si no se usa.
