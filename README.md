@@ -5,6 +5,35 @@
 
 ---
 
+
+## Tecnologías principales
+
+| Tecnología | Descripción |
+|-------------|-------------|
+| [NestJS 11](https://nestjs.com/) | Framework Node.js modular para construir aplicaciones backend escalables y mantenibles. |
+| [TypeORM](https://typeorm.io/) | ORM utilizado para manejar la conexión, entidades y migraciones con MySQL. |
+| [MySQL](https://www.mysql.com/) | Base de datos relacional utilizada para almacenar los datos de la aplicación. |
+| [JWT (JSON Web Tokens)](https://jwt.io/) | Sistema de autenticación seguro para gestionar sesiones y permisos de usuarios. |
+| [Passport.js](https://www.passportjs.org/) | Middleware de autenticación utilizado junto con JWT y estrategias locales. |
+| [Bcrypt](https://www.npmjs.com/package/bcrypt) | Librería para encriptar contraseñas antes de almacenarlas. |
+| [Class-Validator & Class-Transformer](https://github.com/typestack/class-validator) | Validación y transformación de DTOs en las peticiones del API. |
+| [Joi](https://joi.dev/) | Validación adicional de configuración y variables de entorno. |
+| [Cross-Env](https://www.npmjs.com/package/cross-env) | Permite definir variables de entorno de forma compatible en Windows, macOS y Linux. |
+| [ESLint + Prettier](https://eslint.org/) | Herramientas de linting y formateo para mantener la calidad del código. |
+
+---
+
+## Instalación y configuración
+
+### Clonar el repositorio
+
+```bash
+git clone https://github.com/ingjuliovasquez/back-todoapp.git
+cd back-todoapp
+```
+
+---
+
 ## 🚀 Instrucciones para levantar el proyecto
 
 ### 1. Instalar dependencias
