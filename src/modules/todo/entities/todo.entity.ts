@@ -3,7 +3,7 @@ import {
    Column,
    Entity,
    JoinColumn,
-   OneToOne,
+   ManyToOne,
    PrimaryGeneratedColumn,
    UpdateDateColumn,
 } from 'typeorm';
@@ -25,7 +25,7 @@ export class TodoEntity extends BaseMasterTableEntity implements ITodo {
    @Column('boolean', { name: 'finished', default: false })
    finished: boolean;
 
-   @OneToOne(() => UserEntity, (u) => u.todos, { onDelete: 'CASCADE' })
+   @ManyToOne(() => UserEntity, (u) => u.todos, { onDelete: 'CASCADE' })
    @JoinColumn({ name: 'user_id', referencedColumnName: 'id' })
    user: UserEntity;
 

@@ -27,11 +27,13 @@ export class TodoService {
       user: IUser,
       queryRunner: QueryRunner,
    ): Promise<void> {
-      const instTodo = await this.todoRepository.create({
+      const repo = queryRunner.manager.getRepository(TodoEntity);
+      const instTodo = repo.create({
          ...createTodoDto,
-         user,
+         user: { id: +user.id } as any,
       });
-      queryRunner.manager.save(instTodo);
+
+      await repo.save(instTodo);
    }
 
    async updateTask(

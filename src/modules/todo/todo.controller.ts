@@ -6,6 +6,7 @@ import {
    Param,
    Patch,
    Post,
+   Query,
 } from '@nestjs/common';
 import { CreateTodoDto } from './dto/create-todo.dto';
 import { UCCreateTodoService } from './application/create-todo.uc';
@@ -47,7 +48,7 @@ export class TodoController {
    @Get('list')
    getTaskList(
       @GetRequestUserDecorator() user: IUser,
-      @Body() filters: FiltersTodoDto,
+      @Query() filters: FiltersTodoDto,
    ) {
       return this.todoService.getTaskList(filters, user);
    }
